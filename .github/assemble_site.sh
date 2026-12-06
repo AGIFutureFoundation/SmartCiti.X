@@ -20,6 +20,12 @@ cp -r web/media _site/web/media
 cp sitemap.xml robots.txt _site/
 # SHARE BEGIN (wave 18): the whitepaper's share card (web/build_whitepaper.py), named by its og:image
 cp -r web/img _site/web/img
+# the company robot models (robotmodels/glb, loaded by the 3D campus seat twins and the hazard VR page) and
+# the dangerous-jobs VR training pack: its page, its registry
+mkdir -p _site/robotmodels _site/hazardvr/registry
+cp -r robotmodels/glb _site/robotmodels/glb
+cp hazardvr/play.html _site/hazardvr/play.html
+cp hazardvr/registry/hazardvr.json _site/hazardvr/registry/hazardvr.json
 [ -f _site/web/img/smartcitix_whitepaper_card.png ] || { echo "assemble: web/img/smartcitix_whitepaper_card.png missing from _site"; exit 1; }
 # SHARE END
 # The parish world loads each parish's drawn map at run time ('../' + map path
