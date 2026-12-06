@@ -1,7 +1,7 @@
 {
  "pack": "smartcitix-programs",
  "schema": "programs/1",
- "source_stamp": "4688115a1401d805",
+ "source_stamp": "5f289c5926e73aa4",
  "product": "SmartCiti.X : Trade Craft Academy (powered by AGI Corp)",
  "sources": [
   {
@@ -10,11 +10,11 @@
   },
   {
    "path": "classroom/registry/classroom.json",
-   "sha256": "66e9fdfd65606755f847aa285f7938e094ed69455ad7d60a987245c0dacddcbf"
+   "sha256": "14ea74cf586afacb30e1c2541903ea4f9cd65de1970c6c246970627b43ffe579"
   },
   {
    "path": "cognitionx/registry/cognitionx.json",
-   "sha256": "be1a92ef755b25d9e0007accdd842c422d7cbaea703d53e4a13c2a9791c81a05"
+   "sha256": "a2bd397dd214ca974bef8a709c6d089c43f4a6fc6a2a6e199aa36d298d65c95d"
   },
   {
    "path": "courses/registry/courses.json",
@@ -26,7 +26,7 @@
   },
   {
    "path": "hive/registry/hive.json",
-   "sha256": "f24e14f2cd94141bac92bd44f675fee8d66e338dd479ed0de8391f37e6e4ce3e"
+   "sha256": "02367982ae35994ed6d69081bf91a6cb593216cd4efcc139d3a6618bef5c5417"
   },
   {
    "path": "respond/registry/respond.json",
@@ -34,7 +34,7 @@
   },
   {
    "path": "layers/registry/paths.json",
-   "sha256": "e4996e4c1e54a5e78543323e3ddc2fd787fe873b15f9a5755d6ee971eba291f8"
+   "sha256": "8f21dc3232d6a0436b68eed888054c7855145985a329fb40e915a8f1f2926b5a"
   },
   {
    "path": "smiles/registry/smiles.json",

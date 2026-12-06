@@ -21,11 +21,11 @@
   "measured_elsewhere": 51,
   "computed_from_registry": 12,
   "measured_source_files": 11,
-  "registries_scanned": 105,
+  "registries_scanned": 106,
   "app_renderers_scanned": 39,
   "doc_renderers_scanned": 3,
-  "builders_scanned": 78,
-  "suites_scanned": 161,
+  "builders_scanned": 79,
+  "suites_scanned": 162,
   "declared_unbuilt": 16,
   "declared_unbuilt_by_their_own_words": 2,
   "declared_unbuilt_not_drawn": 15,
@@ -38,13 +38,13 @@
   "budget_views": 6,
   "budget_currencies": 2,
   "budget_agreements": 7,
-  "suites_run": 164,
-  "suite_checks_declared": 9232,
+  "suites_run": 165,
+  "suite_checks_declared": 9262,
   "open_questions": 12,
   "negative_findings": 9,
   "cross_checks": 2,
   "cross_checks_disagreeing": 0,
-  "files_read": 507
+  "files_read": 510
  },
  "tiers": [
   "MEASURED-IN-BROWSER",
@@ -3447,6 +3447,7 @@
     "datashare/build.py",
     "holodeck/build.py",
     "modules/build.py",
+    "robotmodels/build.py",
     "swarm/build.py",
     "training/build.py"
    ],
@@ -3456,6 +3457,7 @@
     "datashare/test.mjs",
     "holodeck/test.mjs",
     "modules/test.mjs",
+    "robotmodels/test.mjs",
     "swarm/test.mjs",
     "web/test_access.mjs",
     "web/test_arena.mjs",
@@ -3477,6 +3479,23 @@
     "robotics/claw/test.mjs",
     "robotics/ros/build.py",
     "robotics/test.mjs"
+   ]
+  },
+  "robotmodels/registry/robotmodels.json": {
+   "app_renderers": [
+    "web/build_3d.py",
+    "web/build_parishes.py"
+   ],
+   "doc_renderers": [],
+   "builders": [],
+   "suites": [
+    "spatial/test_tiles.mjs",
+    "venue/test.mjs",
+    "web/test_parishes.mjs"
+   ],
+   "own_pack": [
+    "robotmodels/build.py",
+    "robotmodels/test.mjs"
    ]
   },
   "schools/registry/schools.json": {
@@ -3611,6 +3630,7 @@
     "npcs/build.py",
     "quests/build.py",
     "robotics/build.py",
+    "robotmodels/build.py",
     "schools/build.py",
     "sessions/build.py",
     "spaces/build.py",
@@ -3644,6 +3664,7 @@
     "modules/test.mjs",
     "npcs/test.mjs",
     "robotics/test.mjs",
+    "robotmodels/test.mjs",
     "schools/test.mjs",
     "spaces/test.mjs",
     "spatial/test.mjs",
@@ -4290,6 +4311,7 @@
     "orbis/build.py",
     "props/build.py",
     "restoration/build.py",
+    "robotmodels/build.py",
     "schools/build.py",
     "sims/build.py",
     "spaces/build.py",
@@ -4313,6 +4335,7 @@
     "props/test.mjs",
     "restoration/test.mjs",
     "restoration/test_scenarios.mjs",
+    "robotmodels/test.mjs",
     "schools/test.mjs",
     "sims/test.mjs",
     "spaces/test.mjs",
@@ -4585,6 +4608,7 @@
    "restoration/build.py",
    "roadmap/build.py",
    "robotics/build.py",
+   "robotmodels/build.py",
    "schools/build.py",
    "seasons/build.py",
    "sessions/build.py",
@@ -4684,6 +4708,7 @@
    "restoration/test_scenarios.mjs",
    "roadmap/test.mjs",
    "robotics/test.mjs",
+   "robotmodels/test.mjs",
    "safety_gate/test.mjs",
    "schools/test.mjs",
    "seasons/test.mjs",
@@ -6052,7 +6077,7 @@
    {
     "suite": "web/test_parishes.mjs",
     "pack": "web",
-    "readme_checks": 140,
+    "readme_checks": 141,
     "declared": true,
     "in_readme_table": true
    },
@@ -6200,6 +6225,13 @@
     "suite": "robotics/test.mjs",
     "pack": "robotics",
     "readme_checks": 44,
+    "declared": true,
+    "in_readme_table": true
+   },
+   {
+    "suite": "robotmodels/test.mjs",
+    "pack": "robotmodels",
+    "readme_checks": 27,
     "declared": true,
     "in_readme_table": true
    },
@@ -6479,24 +6511,24 @@
    {
     "suite": "tools/landing/test.mjs",
     "pack": "tools",
-    "readme_checks": 300,
+    "readme_checks": 302,
     "declared": true,
     "in_readme_table": true
    }
   ],
-  "suites_run": 164,
-  "suites_declaring_a_count": 162,
+  "suites_run": 165,
+  "suites_declaring_a_count": 163,
   "suites_without_a_count": [
    "control/soak.mjs",
    "restoration/test_scenarios.mjs"
   ],
-  "declared_total": 9232,
-  "readme_headline": 9267,
-  "unaccounted_for": 35,
+  "declared_total": 9262,
+  "readme_headline": 9291,
+  "unaccounted_for": 29,
   "unaccounted_note": "the headline counts every `  ok ` line verify_all.sh sees, which includes suites the README table gives no number to and web/test_interiors.py, which the table does not list at all. The difference is that remainder and is computed, not reconciled by hand.",
   "min": 9,
   "max": 457,
-  "median": 45.0,
+  "median": 45,
   "thinnest": [
    {
     "suite": "ops/fuzz.mjs",
@@ -6530,7 +6562,7 @@
    },
    {
     "suite": "tools/landing/test.mjs",
-    "checks": 300
+    "checks": 302
    },
    {
     "suite": "spatial/test_sneeze_kit.mjs",
@@ -7027,6 +7059,9 @@
   "robotics/ros/ros2msg.mjs",
   "robotics/ros/test.mjs",
   "robotics/test.mjs",
+  "robotmodels/build.py",
+  "robotmodels/registry/robotmodels.json",
+  "robotmodels/test.mjs",
   "safety_gate/test.mjs",
   "schools/build.py",
   "schools/registry/schools.json",

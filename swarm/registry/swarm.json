@@ -3,14 +3,14 @@
  "name": "Omega Swarm",
  "schema": "swarm/1",
  "product": "SmartCiti.X : Trade Craft Academy (powered by AGI Corp)",
- "source_stamp": "e763859b33f99dca",
+ "source_stamp": "9933c12c20bcb63a",
  "sources": {
   "geopose": "ecaa8e0f21503c29",
-  "hive": "6b8155ba9b0b5421",
-  "claw": "9f05b930d9267755",
+  "hive": "d1d43713a81091d2",
+  "claw": "d45e8a4ddc1a34f0",
   "robotics": "b96fd6e6e209a3d2",
   "sims": "7cccebf641281b64",
-  "npcs": "6194018567385286",
+  "npcs": "a129627ac74fcd27",
   "parishes": "2a1b7cc437f619ff",
   "advisors": "c092920c23e8fd7b"
  },

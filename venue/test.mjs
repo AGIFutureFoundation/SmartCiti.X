@@ -87,19 +87,25 @@ console.log('venue/test.mjs');
 {
   ok(at(V, 'source.in_repository') === false,
      'the registry states that the source model is not in the tree');
+  // The one exception: the company's OWN robot models (robotmodels/glb/), first-party, exported from the robots'
+  // MuJoCo models, each file's sha256 pinned in robotmodels/registry/robotmodels.json. Anything else, or a file
+  // whose bytes differ from the registry, still fails here.
+  const firstParty = (() => { try { const r = JSON.parse(readFileSync(join(ROOT, 'robotmodels/registry/robotmodels.json'), 'utf8'));
+    return new Map(Object.values(r.robots).map((x) => [join(ROOT, x.glb), x.glb_sha256])); } catch (e) { return new Map(); } })();
+  const pinned = (p) => firstParty.get(join(p)) === createHash('sha256').update(readFileSync(p)).digest('hex');
   const heavy = [];
   const walk = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (['node_modules', '.git', '__pycache__', 'dist'].includes(e.name)) continue;
       const p = join(d, e.name);
       if (e.isDirectory()) walk(p);
-      else if (['.glb', '.gltf', '.fbx'].includes(extname(e.name).toLowerCase())) heavy.push(p);
+      else if (['.glb', '.gltf', '.fbx'].includes(extname(e.name).toLowerCase()) && !pinned(p)) heavy.push(p);
     }
   };
   walk(ROOT);
   ok(heavy.length === 0,
      'and the tree is walked to prove it: no .glb, .gltf or .fbx anywhere in '
-     + 'the bundle. A 1,008-mesh model against a 196-draw-call ceiling is a '
+     + 'the bundle beyond the company\'s own hash-pinned robot models. A 1,008-mesh model against a 196-draw-call ceiling is a '
      + 'measurement, not an asset');
   ok(/draw call/i.test(at(V, 'source.why_not_in_repository')),
      'and the registry says WHY it is measured rather than imported, in the '

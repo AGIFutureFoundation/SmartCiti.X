@@ -482,10 +482,18 @@ check('[perf] fleet families beyond the fog and overview NPC meshes are culled o
     ry.includes('if (over) { ryMesh.visible = false; ryLab.hidden = true; return; }') && ry.includes('const RY_VIEW = 120,')
     && ry.includes('ryMesh.visible = near; if (!near) { ryLab.hidden = true; return; }') && ry.includes('ryMesh.visible = false; ryMesh.name')
     && ry.indexOf('if (over) {') < ry.indexOf('RY.anchor = ryPick()') && ry.indexOf('if (over) {') < ry.indexOf('ryStep(RY.S)'));
-  const labelText = (ry.match(/const RY_LABEL = '([^']*)';/) || [, ''])[1];
-  check('[rover-yard] the label makes no AI-model claim: exactly "AUTHORED rover · SCRIPTED reference policy · no AI model", linked to the Robotics lab arena; no other model wording in the block',
-    labelText === 'AUTHORED rover · SCRIPTED reference policy · no AI model' && ry.includes("ryLab.href = 'trade_craft_robotics.html#model-arena'") && ry.includes('ryLab.textContent = RY_LABEL;')
-    && !/\bAI\b|\btrained\b|\bneural\b|\blearn|\bLLM\b|\bGPT\b|machine learning|intelligen/i.test(ry.replace(`const RY_LABEL = '${labelText}';`, '')));
+  const labelText = (ry.match(/const RY_LABEL = '([^']*)'[,;]/) || [, ''])[1];
+  const rmReg = JSON.parse(read('robotmodels/registry/robotmodels.json')), rm = rmReg.robots[rmReg.embodiments['rover.wheeled']];
+  const labelDecl = (ry.match(/const RY_LABEL = '[^']*', RY_MODEL = '[^']*';/) || [''])[0];
+  check('[rover-yard] the label makes no AI-model claim: exactly "<robot model name> robot model · SCRIPTED reference policy · no AI model" for the model robotmodels/ binds to rover.wheeled, linked to the Robotics lab arena; no other model wording in the block',
+    labelText === `${rm.name} robot model · SCRIPTED reference policy · no AI model` && ry.includes("ryLab.href = 'trade_craft_robotics.html#model-arena'") && ry.includes('ryLab.textContent = RY_LABEL;')
+    && !/\bAI\b|\btrained\b|\bneural\b|\blearn|\bLLM\b|\bGPT\b|machine learning|intelligen/i.test(ry.replace(labelDecl, '')));
+  check('[rover-yard] the rover is the company robot model: RY_MODEL is the registry\'s rover.wheeled .glb (IMPORTED, file present), loaded once with GLTFLoader, its demo clip on a mixer, yaw = heading - pi/2 (MuJoCo X-forward); the three stand-in boxes draw only until it loads',
+    rm.provenance === 'IMPORTED' && labelDecl.endsWith(`RY_MODEL = '${rm.glb}';`) && existsSync(ROOT + rm.glb)
+    && (ry.match(/new GLTFLoader\(\)\.load\(/g) || []).length === 1 && ry.includes("new GLTFLoader().load('../' + RY_MODEL,")
+    && ry.includes("g.animations.find((a) => a.name === 'demo')") && ry.includes('RYM.obj.rotation.y = S.h - Math.PI / 2;')
+    && ry.indexOf('if (RYM.obj) {') < ry.indexOf('ryPut(0, rx, rz, 0.9, 0.35, 0.6, S.h, y + 0.12);')
+    && /^import \{ GLTFLoader \} from 'three\/addons\/gltf\/GLTFLoader\.js';$/m.test(main));
   let R = null;
   try { R = new Function(core + '\nreturn { ryTrace, ryEpisode, ryStep, RY_SEED, RY_N, RY_MAX };')(); } catch (e) { R = null; }
   let det = false;
@@ -497,7 +505,7 @@ check('[perf] fleet families beyond the fog and overview NPC meshes are culled o
       && JSON.stringify(a.slice(lapAt + 1, lapAt + 200).map((s) => s.slice(0, 4))) === JSON.stringify(a.slice(0, 199).map((s) => s.slice(0, 4)));
   }
   check('[rover-yard] deterministic: the pure core replays the same seeded trace twice, a different seed differs, targets get collected, and each lap repeats the first one exactly', det);
-  check('[rover-yard] play only (classroom included): the block stores, sends and listens for nothing',
+  check('[rover-yard] play only (classroom included): the block stores, sends and listens for nothing (its one GET is the static robot model)',
     ry.length > 0 && !/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|addEventListener|WebSocket/.test(ry));
 }
 // ROBOWORLD END

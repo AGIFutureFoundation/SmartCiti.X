@@ -577,6 +577,7 @@ _USED.update(JS_KEYS)
 JS = r'''
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/gltf/GLTFLoader.js';
 ''' + CORE + '\n' + FLEET_INLINE + '\n' + NPC_JS_INLINE + '\n' + PHYS_BLOCK + '\n' + DEEP_BLOCK + '\n' + AMB_BLOCK + r'''
 const D = JSON.parse(document.getElementById('parishes-data').textContent);
 const I18N = JSON.parse(document.getElementById('parishes-i18n').textContent);
@@ -3082,10 +3083,22 @@ try:
     _RY_POL_ID, _RY_POL_PROV = _RY_POL['id'], _RY_POL['provenance']
 except KeyError as _e:
     raise BuildError(f'build_parishes: ROVER-YARD needs robotics.json envs.world.litter-pickup.reference_policy, missing {_e}')
+# ROBOT-MODELS (company robot line): the yard's rover is drawn with the robot model robotmodels/ binds to the
+# rover.wheeled embodiment (M2 Rover), read fail closed; until the .glb loads, or if it cannot, the boxes stand in.
+try:
+    _RM_REG = json.loads((ROOT / 'robotmodels/registry/robotmodels.json').read_text())
+    _RM = _RM_REG['robots'][_RM_REG['embodiments']['rover.wheeled']]
+    _RM_GLB, _RM_NAME, _RM_PROV = _RM['glb'], _RM['name'], _RM['provenance']
+except (OSError, KeyError) as _e:
+    raise BuildError(f'build_parishes: ROVER-YARD needs robotmodels/registry/robotmodels.json rover.wheeled model, missing {_e}')
+if not (ROOT / _RM_GLB).exists():
+    raise BuildError(f'build_parishes: ROVER-YARD robot model {_RM_GLB} is missing')
 if _RY_POL_PROV != 'SCRIPTED':
     raise BuildError(f'build_parishes: ROVER-YARD reference policy must be SCRIPTED, found {_RY_POL_PROV!r}')
-_RY_JS = r"""/* ROVER-YARD BEGIN: one AUTHORED rover near the walker's spawn point, replaying the SCRIPTED reference steps of the
-   arena's litter-pickup task on a seeded loop. ONE InstancedMesh, walk view only, hidden in the overview; play only. */
+_RY_JS = r"""/* ROVER-YARD BEGIN: one rover near the walker's spawn point, replaying the SCRIPTED reference steps of the
+   arena's litter-pickup task on a seeded loop. ONE InstancedMesh for targets and posts; the rover itself is the company's
+   M2 Rover robot model (IMPORTED .glb, its arm playing the MuJoCo-recorded demo clip) once loaded, boxes until then.
+   Walk view only, hidden in the overview; play only. */
 /* ROVER-YARD CORE BEGIN */
 const RY_POLICY = '__RY_POL_ID__', RY_SEED = 1, RY_N = 6, RY_HALF = 6, RY_DT = 0.1, RY_MAX = 600;
 function ryRng(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -3111,12 +3124,21 @@ function ryStep(S) {
 function ryTrace(seed, steps) { const S = ryEpisode(seed), out = []; for (let i = 0; i < steps; i++) { ryStep(S); out.push([+S.x.toFixed(3), +S.z.toFixed(3), +S.h.toFixed(3), S.open.filter(Boolean).length, S.laps]); } return out; }
 /* ROVER-YARD CORE END */
 const RY_VIEW = 120, RY_SPOTS = [[14, 0], [0, 14], [-14, 0], [0, -14], [12, 12], [-12, 12], [-12, -12], [12, -12], [24, 0], [0, 24], [-24, 0], [0, -24]];
-const RY_LABEL = 'AUTHORED rover · SCRIPTED reference policy · no AI model';
+const RY_LABEL = '__RM_NAME__ robot model · SCRIPTED reference policy · no AI model', RY_MODEL = '__RM_GLB__';
 const ryGeo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
 const ryMesh = new THREE.InstancedMesh(ryGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), 13);
 ryMesh.frustumCulled = false; ryMesh.visible = false; ryMesh.name = 'robot-yard';
 for (let i = 0; i < 13; i++) ryMesh.setColorAt(i, new THREE.Color(i < 3 ? [0xe0a030, 0x404850, 0x30c0e0][i] : i < 9 ? 0x58b858 : 0xcfcfcf));
 scene.add(ryMesh);
+/* the rover's body: the robot model (static asset GET, nothing sent); MuJoCo X-forward, so yaw = heading - pi/2 */
+const RYM = { obj: null, mixer: null, calls: 0, tris: 0, failed: false };
+new GLTFLoader().load('../' + RY_MODEL, (g) => {
+  const o = g.scene; o.visible = false; o.name = 'robot-yard-model';
+  o.traverse((m) => { if (m.isMesh) { RYM.calls += 1; RYM.tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; } });
+  const clip = g.animations.find((a) => a.name === 'demo');
+  if (clip) { RYM.mixer = new THREE.AnimationMixer(o); RYM.mixer.clipAction(clip).play(); }
+  scene.add(o); RYM.obj = o;
+}, undefined, () => { RYM.failed = true; });
 const ryLab = document.createElement('a');
 ryLab.className = 'robot-yard-label'; ryLab.href = 'trade_craft_robotics.html#model-arena'; ryLab.textContent = RY_LABEL; ryLab.hidden = true;
 ryLab.setAttribute('data-robot-yard', '');
@@ -3138,6 +3160,7 @@ function ryPut(i, x, z, sx, sy, sz, yaw, y0) {
 /* called from frame() after perfCull: walk view only; the overview hides the yard and its label */
 function robotYardFrame(over) {
   const now = performance.now(), dt = RY.t ? Math.min(0.25, (now - RY.t) / 1000) : 0; RY.t = now;
+  if (RYM.obj) RYM.obj.visible = false;
   if (over) { ryMesh.visible = false; ryLab.hidden = true; return; }
   if (!RY.anchor || Math.hypot(RY.anchor.x - eye.x, RY.anchor.z - eye.z) > 400) { RY.anchor = ryPick(); if (!RY.anchor) { ryMesh.visible = false; ryLab.hidden = true; return; } }
   const A = RY.anchor, near = Math.hypot(A.x - eye.x, A.z - eye.z) < RY_VIEW;
@@ -3145,9 +3168,15 @@ function robotYardFrame(over) {
   RY.acc += dt; while (RY.acc >= RY_DT) { ryStep(RY.S); RY.acc -= RY_DT; }
   const S = RY.S, gy = (x, z) => (typeof elevY === 'function' ? elevY(x, z) : 0);
   const rx = A.x + S.x, rz = A.z + S.z, y = gy(rx, rz);
-  ryPut(0, rx, rz, 0.9, 0.35, 0.6, S.h, y + 0.12);
-  ryPut(1, rx - Math.sin(S.h) * 0.25, rz - Math.cos(S.h) * 0.25, 0.08, 0.7, 0.08, S.h, y + 0.47);
-  ryPut(2, rx - Math.sin(S.h) * 0.25, rz - Math.cos(S.h) * 0.25, 0.3, 0.12, 0.2, S.h, y + 1.17);
+  if (RYM.obj) {   /* the robot model drives; the three stand-in boxes shrink away */
+    for (let i = 0; i < 3; i++) ryPut(i, rx, rz, 0.0001, 0.0001, 0.0001, 0, y);
+    RYM.obj.visible = true; RYM.obj.position.set(rx, y, rz); RYM.obj.rotation.y = S.h - Math.PI / 2;
+    if (RYM.mixer) RYM.mixer.update(dt);
+  } else {
+    ryPut(0, rx, rz, 0.9, 0.35, 0.6, S.h, y + 0.12);
+    ryPut(1, rx - Math.sin(S.h) * 0.25, rz - Math.cos(S.h) * 0.25, 0.08, 0.7, 0.08, S.h, y + 0.47);
+    ryPut(2, rx - Math.sin(S.h) * 0.25, rz - Math.cos(S.h) * 0.25, 0.3, 0.12, 0.2, S.h, y + 1.17);
+  }
   for (let i = 0; i < RY_N; i++) { const [tx, tz] = S.tg[i], s = S.open[i] ? 0.25 : 0.0001; ryPut(3 + i, A.x + tx, A.z + tz, s, s, s, 0, gy(A.x + tx, A.z + tz)); }
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b], j) => ryPut(9 + j, A.x + a * RY_HALF, A.z + b * RY_HALF, 0.15, 0.6, 0.15, 0, gy(A.x + a * RY_HALF, A.z + b * RY_HALF)));
   ryMesh.instanceMatrix.needsUpdate = true;
@@ -3159,11 +3188,12 @@ function robotYardFrame(over) {
 }
 window.__robotYard = {
   stats: () => ({ visible: ryMesh.visible, label: !ryLab.hidden, anchor: RY.anchor, step: RY.S.k, laps: RY.S.laps, open: RY.S.open.filter(Boolean).length,
-    calls: ryMesh.visible ? 1 : 0, tris: ryMesh.visible ? 13 * 12 : 0, policy: RY_POLICY, seed: RY_SEED, frames: RY.frames }),
+    calls: ryMesh.visible ? 1 + (RYM.obj ? RYM.calls : 0) : 0, tris: ryMesh.visible ? 13 * 12 + (RYM.obj ? RYM.tris : 0) : 0,
+    model: RYM.obj ? 'loaded' : RYM.failed ? 'failed (boxes)' : 'loading (boxes)', model_file: RY_MODEL, policy: RY_POLICY, seed: RY_SEED, frames: RY.frames }),
   trace: (n) => ryTrace(RY_SEED, n || 100),
 };
 /* ROVER-YARD END */
-""".replace('__RY_POL_ID__', _RY_POL_ID)
+""".replace('__RY_POL_ID__', _RY_POL_ID).replace('__RM_NAME__', _RM_NAME).replace('__RM_GLB__', _RM_GLB)
 # MODULE-LINK BEGIN (wave 20, MODULE-LINK): the robot yard label gets a "Practice module" link to its world module
 # (modules/registry/modules.json, read fail closed by web/modulelinks.py); the link shows and hides with the label.
 import modulelinks  # noqa: E402
@@ -3293,7 +3323,7 @@ for (const d of DL_DOORS) {
 const dlV = new THREE.Vector3();
 /* called from frame() after the robot yard: walk view only */
 function doorLinkFrame(over) {
-  if (!DL.ry) { const y = document.querySelector('[data-robot-yard]'); if (y) { DL.ry = true; y.setAttribute('aria-label', 'Robot yard: AUTHORED rover, SCRIPTED reference policy, no AI model - opens the Robotics lab arena'); dlKeys(y); } }
+  if (!DL.ry) { const y = document.querySelector('[data-robot-yard]'); if (y) { DL.ry = true; y.setAttribute('aria-label', 'Robot yard: M2 Rover robot model, SCRIPTED reference policy, no AI model - opens the Robotics lab arena'); dlKeys(y); } }
   if (DL.closed && Math.hypot(eye.x - DL.closed.x, eye.z - DL.closed.z) > DL_CLOSE_M) DL.closed = null;
   let shown = 0;
   const el = renderer.domElement, f = document.activeElement;
