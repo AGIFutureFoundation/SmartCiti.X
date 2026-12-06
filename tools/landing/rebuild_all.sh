@@ -45,6 +45,7 @@ python3 reactor/build.py >/dev/null
 python3 campusplan/build.py >/dev/null
 python3 robotics/build.py >/dev/null; [ -f robotics/arena/build.py ] && python3 robotics/arena/build.py >/dev/null; [ -f robotics/claw/build.py ] && python3 robotics/claw/build.py >/dev/null; python3 training/build.py >/dev/null; python3 robotics/ros/build.py >/dev/null
 python3 robotmodels/build.py >/dev/null
+python3 hazardvr/build.py >/dev/null
 python3 swarm/build.py >/dev/null
 [ -f modules/build.py ] && python3 modules/build.py >/dev/null
 python3 contrib/build.py >/dev/null; python3 datashare/build.py >/dev/null

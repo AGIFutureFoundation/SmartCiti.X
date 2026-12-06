@@ -1,5 +1,5 @@
 {
- "files_read": 360,
+ "files_read": 362,
  "keys_with_no_derived_location": 34,
  "locales": {
   "ar": {
@@ -83,8 +83,8 @@
  "pages_carrying_whole_catalogue": [
   "interactive"
  ],
- "pages_scanned": 38,
+ "pages_scanned": 39,
  "schema": 1,
- "source_stamp": "d95ac44882cbb750f7667006aac0db5b6d14e705b6f8036c328593f061bbb14b",
- "sources_scanned": 311
+ "source_stamp": "af5149d421e70ca9ebdb23131ab62d9e29543ba317bc44e9843b2730aac18a2a",
+ "sources_scanned": 312
 }

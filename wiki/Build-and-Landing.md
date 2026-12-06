@@ -54,7 +54,7 @@ to trust a build that has not been checked. The scripts live in
 
 ## The rebuild order
 
-`rebuild_all.sh` runs these builders in this order (103 entries, read
+`rebuild_all.sh` runs these builders in this order (104 entries, read
 from the script; `web/build_*.py` stands for the loop over every web page
 builder):
 
@@ -140,6 +140,7 @@ robotics/claw/build.py
 training/build.py
 robotics/ros/build.py
 robotmodels/build.py
+hazardvr/build.py
 swarm/build.py
 modules/build.py
 contrib/build.py
