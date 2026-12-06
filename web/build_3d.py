@@ -4680,6 +4680,58 @@ async function opSweep(o = {}) {
   return { recorded: trainingOn, rows };
 }"""
 
+# ROBOT-TWIN (company robot line): a seat whose machine work a company robot automates gets that robot's model
+# standing beside the yard, its demo clip (MEASURED from a MuJoCo rollout) looping. Seat -> robot is read from
+# robotmodels/registry/robotmodels.json, fail closed; the model is display only and never touches the rubric,
+# the operator, the keys or the recorder.
+_RT_REG = json.loads((ROOT / 'robotmodels/registry/robotmodels.json').read_text())
+ROBOT_TWINS = {}
+for _r in _RT_REG['robots'].values():
+    for _seat in _r['seats']:
+        if _seat in ROBOT_TWINS:
+            raise SystemExit(f'build_3d: ROBOT-TWIN seat {_seat} bound to two robots')
+        if not (ROOT / _r['glb']).exists():
+            raise SystemExit(f'build_3d: ROBOT-TWIN model {_r["glb"]} missing')
+        ROBOT_TWINS[_seat] = {'id': _r['id'], 'name': _r['name'], 'glb': _r['glb'], 'provenance': _r['provenance']}
+_RT_JS = """/* ROBOT-TWIN BEGIN: the company robot for this seat, beside the yard, display only */
+const ROBOT_TWINS = """ + json.dumps(ROBOT_TWINS, sort_keys=True) + """;
+let robotTwin = null, robotTwinMixer = null, robotTwinSeq = 0;
+function robotTwinClear() {
+  robotTwinSeq++;
+  if (robotTwin) { scene.remove(robotTwin); robotTwin = null; robotTwinMixer = null; }
+  const el = document.getElementById('robotTwinTag'); if (el) el.remove();
+}
+async function robotTwinMount(simId) {
+  robotTwinClear();
+  const t = ROBOT_TWINS[simId]; if (!t || !sim) return;
+  const seq = robotTwinSeq, grp = sim.group;
+  try {
+    const { GLTFLoader } = await import('three/addons/gltf/GLTFLoader.js');
+    const g = await new Promise((res, rej) => new GLTFLoader().load('../' + t.glb, res, undefined, rej));
+    if (seq !== robotTwinSeq || !sim || sim.group !== grp) return;   /* the learner left the seat meanwhile */
+    const o = g.scene, box = new THREE.Box3().setFromObject(grp);
+    o.name = 'robot-twin:' + t.id; o.userData.robotTwin = t.id;
+    o.position.set(box.max.x + 3, 0, (box.min.z + box.max.z) / 2); o.rotation.y = Math.PI;   /* faces the yard */
+    const clip = g.animations.find((a) => a.name === 'demo');
+    if (clip) { robotTwinMixer = new THREE.AnimationMixer(o); robotTwinMixer.clipAction(clip).play(); }
+    scene.add(o); robotTwin = o;
+    const tag = document.createElement('div'); tag.id = 'robotTwinTag';
+    tag.textContent = 'Robot twin: ' + t.name + ' (company robot model, demo motion from a physics sim)';
+    tag.style.cssText = 'position:fixed;right:12px;bottom:84px;z-index:30;font:12px/1.3 system-ui,sans-serif;padding:6px 9px;border-radius:7px;background:rgba(20,24,30,.85);color:#fff';
+    document.body.appendChild(tag);
+    let last = performance.now();
+    const step = () => { if (o !== robotTwin) return; const now = performance.now(); robotTwinMixer && robotTwinMixer.update(Math.min(0.1, (now - last) / 1000)); last = now; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  } catch (e) { /* the seat runs exactly as before without its twin */ }
+}
+window.__robotTwin = { map: ROBOT_TWINS, current: () => (robotTwin ? robotTwin.userData.robotTwin : null) };
+/* ROBOT-TWIN END */
+"""
+_a1, _a2 = 'function teardownSim() {\n  if (!sim) return;\n', '  scene.add(sim.group);\n'
+if SIM_JS.count(_a1) != 1 or SIM_JS.count(_a2) != 1:
+    raise SystemExit('build_3d: ROBOT-TWIN anchors must occur exactly once in SIM_JS')
+SIM_JS = SIM_JS.replace(_a1, _RT_JS + _a1 + '  robotTwinClear();\n', 1).replace(_a2, _a2 + '  robotTwinMount(simId);\n', 1)
+
 AVATAR_JS = """/* --------------------------------------------- avatar + mobile layer ---- */
 // The locker is data (avatars registry): sections, options, emotes. The
 // avatar is COSMETIC ONLY - the registry guarantee, asserted by its suite:

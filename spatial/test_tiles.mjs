@@ -590,16 +590,22 @@ ok('the registry source_stamp differs from the fabric stamp (tiles are stamped o
 {
   // venue/test.mjs proves no third-party model is redistributed by walking the tree for .glb/.gltf/.fbx;
   // the world tiles must therefore never be committed. Same walk, same skips.
+  // The one exception: the company's OWN robot models (robotmodels/glb/), first-party, exported from the robots'
+  // MuJoCo models, each file's sha256 pinned in robotmodels/registry/robotmodels.json. Anything else, or a file
+  // whose bytes differ from the registry, still fails here.
+  const firstParty = (() => { try { const r = JSON.parse(readFileSync(join(ROOTP, 'robotmodels/registry/robotmodels.json'), 'utf8'));
+    return new Map(Object.values(r.robots).map((x) => [join(ROOTP, x.glb), x.glb_sha256])); } catch (e) { return new Map(); } })();
+  const pinned = (p) => firstParty.get(join(p)) === createHash('sha256').update(readFileSync(p)).digest('hex');
   const heavy = [];
   const walk = (dir) => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       if (['node_modules', '.git', '__pycache__', 'dist'].includes(e.name)) continue;
       const p = join(dir, e.name);
-      if (e.isDirectory()) walk(p); else if (['.glb', '.gltf', '.fbx'].includes(extname(e.name).toLowerCase())) heavy.push(p);
+      if (e.isDirectory()) walk(p); else if (['.glb', '.gltf', '.fbx'].includes(extname(e.name).toLowerCase()) && !pinned(p)) heavy.push(p);
     }
   };
   walk(ROOTP);
-  ok('no .glb, .gltf or .fbx exists anywhere in the tree outside dist/: the tiles are a build output, never committed',
+  ok('no .glb, .gltf or .fbx exists anywhere in the tree outside dist/ (beyond the company\'s own hash-pinned robot models): the tiles are a build output, never committed',
     heavy.length === 0 && existsSync(ROOTP + '.gitignore') && /^\/dist\/\s*$/m.test(readFileSync(ROOTP + '.gitignore', 'utf8')));
   ok('the honesty block says the tiles are built on demand into dist/sneeze/, not committed, not served by the Pages site, and the deployer hosts them with their own map.wasm',
     /dist\/sneeze\//.test(H.build_output) && /not committed/.test(H.build_output) && /Pages\s+site does not serve/.test(H.build_output) && /their own copy of map\.wasm/.test(H.build_output));

@@ -1,0 +1,1702 @@
+{
+ "pack": "robotmodels",
+ "schema": "tc-robotmodels/1",
+ "built": "2026-12-06",
+ "honesty": "IMPORTED: each model is exported from the robot's MuJoCo model; geometry is the physics primitives at true size, not the printable CAD. The demo clip is MEASURED from a MuJoCo rollout. No robot here has been built or run as hardware, and none is trained here.",
+ "exporter": {
+  "tool": "us-robot-line sim/export_gltf.py",
+  "mujoco": "4.1.0",
+  "source_schema": "us-robot-line/robots-glb/1"
+ },
+ "robots": {
+  "a1_forge": {
+   "id": "a1_forge",
+   "name": "A1 Forge",
+   "line": "core",
+   "description": "6-DOF collaborative arm",
+   "list_price_usd": 14950,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/a1_forge.glb",
+   "glb_sha256": "92cd6b9d55ad3b5a23966e1f0b184bbf9d84c27e495d7932f6688cc5a6a87b82",
+   "bytes": 60292,
+   "demo": "robotmodels/glb/a1_forge.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "shoulder_pan": 0.6,
+    "shoulder_lift": 1.0,
+    "elbow": 1.2,
+    "wrist1": 0.7,
+    "wrist3": 1.2
+   },
+   "joints": [
+    {
+     "name": "shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    }
+   ],
+   "mass_kg": 12.55,
+   "triangles": 1260,
+   "bodies": 8,
+   "source_mjcf": "sim/mjcf/a1_forge.xml",
+   "seats": [],
+   "halls": [
+    "automation-int",
+    "plc-techs",
+    "robotics"
+   ]
+  },
+  "m2_rover": {
+   "id": "m2_rover",
+   "name": "M2 Rover",
+   "line": "core",
+   "description": "mobile manipulator: wheeled base, lift and an A1 arm",
+   "list_price_usd": 49900,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/m2_rover.glb",
+   "glb_sha256": "7f1c9dd185f5bd8d9eaba5a33864fe621218420dd33431b7d3b0f1d80e33f1fc",
+   "bytes": 106776,
+   "demo": "robotmodels/glb/m2_rover.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "lift_joint": 0.5,
+    "arm_shoulder_pan": 0.5,
+    "arm_shoulder_lift": 1.0,
+    "arm_elbow": 1.2,
+    "arm_wrist1": 0.7
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.45
+     ]
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_finger_l_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "arm_finger_r_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    }
+   ],
+   "mass_kg": 97.2,
+   "triangles": 2272,
+   "bodies": 16,
+   "source_mjcf": "sim/mjcf/m2_rover.xml",
+   "seats": [
+    "forklift-run"
+   ],
+   "halls": [
+    "automation-int",
+    "heavy-equip",
+    "industrial-clean",
+    "laborers",
+    "marine-terminal",
+    "operating-eng",
+    "robotics",
+    "teamsters"
+   ]
+  },
+  "h3_titan": {
+   "id": "h3_titan",
+   "name": "H3 Titan",
+   "line": "core",
+   "description": "wheeled dual-arm humanoid",
+   "list_price_usd": 99000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/h3_titan.glb",
+   "glb_sha256": "dec764596be4e8d76e29e85d15c0bb6aeaa815a3b1558051a51a9f5aefccf9d0",
+   "bytes": 206316,
+   "demo": "robotmodels/glb/h3_titan.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "lift_joint": 0.3,
+    "waist_yaw": 0.3,
+    "head_tilt": 0.3,
+    "l_shoulder_pitch": -0.8,
+    "l_elbow": 1.2,
+    "r_shoulder_pitch": -0.8,
+    "r_elbow": 1.2
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "name": "waist_yaw",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      2.6
+     ]
+    },
+    {
+     "name": "torso_pitch",
+     "type": "hinge",
+     "range": [
+      -0.3,
+      1.2
+     ]
+    },
+    {
+     "name": "head_pan",
+     "type": "hinge",
+     "range": [
+      -1.6,
+      1.6
+     ]
+    },
+    {
+     "name": "head_tilt",
+     "type": "hinge",
+     "range": [
+      -0.6,
+      0.9
+     ]
+    },
+    {
+     "name": "l_shoulder_pitch",
+     "type": "hinge",
+     "range": [
+      -3.1,
+      1.2
+     ]
+    },
+    {
+     "name": "l_shoulder_roll",
+     "type": "hinge",
+     "range": [
+      -0.3,
+      2.8
+     ]
+    },
+    {
+     "name": "l_shoulder_yaw",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      2.6
+     ]
+    },
+    {
+     "name": "l_elbow",
+     "type": "hinge",
+     "range": [
+      -2.5,
+      0.1
+     ]
+    },
+    {
+     "name": "l_wrist_yaw",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "l_wrist_pitch",
+     "type": "hinge",
+     "range": [
+      -1.6,
+      1.6
+     ]
+    },
+    {
+     "name": "l_wrist_roll",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "l_finger_l_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "l_finger_r_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "r_shoulder_pitch",
+     "type": "hinge",
+     "range": [
+      -3.1,
+      1.2
+     ]
+    },
+    {
+     "name": "r_shoulder_roll",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      0.3
+     ]
+    },
+    {
+     "name": "r_shoulder_yaw",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      2.6
+     ]
+    },
+    {
+     "name": "r_elbow",
+     "type": "hinge",
+     "range": [
+      -2.5,
+      0.1
+     ]
+    },
+    {
+     "name": "r_wrist_yaw",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "r_wrist_pitch",
+     "type": "hinge",
+     "range": [
+      -1.6,
+      1.6
+     ]
+    },
+    {
+     "name": "r_wrist_roll",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "r_finger_l_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "r_finger_r_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    }
+   ],
+   "mass_kg": 145.16,
+   "triangles": 4188,
+   "bodies": 33,
+   "source_mjcf": "sim/mjcf/h3_titan.xml",
+   "seats": [],
+   "halls": [
+    "automation-int",
+    "robotics"
+   ]
+  },
+  "t1_tender": {
+   "id": "t1_tender",
+   "name": "T1 Tender",
+   "line": "core",
+   "description": "A1 arm on a 3 m rail for CNC machine tending",
+   "list_price_usd": 34900,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/t1_tender.glb",
+   "glb_sha256": "6ec267e7fa1a63c20716e3c978e1cd4314707634157c4b3db94038e29bcf55c1",
+   "bytes": 75388,
+   "demo": "robotmodels/glb/t1_tender.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "rail_joint": 0.6,
+    "arm_shoulder_pan": 0.8,
+    "arm_shoulder_lift": 1.0,
+    "arm_elbow": 1.2,
+    "arm_wrist1": 0.7
+   },
+   "joints": [
+    {
+     "name": "rail_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      3.0
+     ]
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_finger_l_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "arm_finger_r_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    }
+   ],
+   "mass_kg": 88.1,
+   "triangles": 1356,
+   "bodies": 12,
+   "source_mjcf": "sim/mjcf/t1_tender.xml",
+   "seats": [],
+   "halls": [
+    "automation-int",
+    "machinists",
+    "toolmakers"
+   ]
+  },
+  "s1_swift": {
+   "id": "s1_swift",
+   "name": "S1 Swift",
+   "line": "core",
+   "description": "4-axis SCARA assembly cell",
+   "list_price_usd": 8950,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/s1_swift.glb",
+   "glb_sha256": "733e4c0f4db7082b1cb902403b4c6b85225390c45a13ffcad8607308b312e7ea",
+   "bytes": 49864,
+   "demo": "robotmodels/glb/s1_swift.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "scara_j1": 0.9,
+    "scara_j2": -1.2,
+    "scara_z": 0.05,
+    "scara_j4": 1.0
+   },
+   "joints": [
+    {
+     "name": "scara_j1",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      2.6
+     ]
+    },
+    {
+     "name": "scara_j2",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      2.6
+     ]
+    },
+    {
+     "name": "scara_z",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.2
+     ]
+    },
+    {
+     "name": "scara_j4",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "scara_finger_l_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "scara_finger_r_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    }
+   ],
+   "mass_kg": 47.31,
+   "triangles": 896,
+   "bodies": 10,
+   "source_mjcf": "sim/mjcf/s1_swift.xml",
+   "seats": [],
+   "halls": [
+    "automation-int",
+    "cleanroom",
+    "robotics"
+   ]
+  },
+  "k1_excavator": {
+   "id": "k1_excavator",
+   "name": "K1 Operator Kit",
+   "line": "trades",
+   "description": "retrofit autonomy kit for excavators and skid-steers",
+   "list_price_usd": 59000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/k1_excavator.glb",
+   "glb_sha256": "31c9a4711b241cc52d8c0f613f049e180e5cc03fc9ce228be1b477e33a90d150",
+   "bytes": 91740,
+   "demo": "robotmodels/glb/k1_excavator.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "swing": 0.0,
+    "boom": 0.45,
+    "stick": -1.5,
+    "bucket": -0.6
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "swing",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "boom",
+     "type": "hinge",
+     "range": [
+      -0.7,
+      1.15
+     ]
+    },
+    {
+     "name": "stick",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      -0.4
+     ]
+    },
+    {
+     "name": "bucket",
+     "type": "hinge",
+     "range": [
+      -2.2,
+      0.9
+     ]
+    }
+   ],
+   "mass_kg": 3434.0,
+   "triangles": 2228,
+   "bodies": 9,
+   "source_mjcf": "trades/sim/mjcf/k1_excavator.xml",
+   "seats": [
+    "excavator-trench"
+   ],
+   "halls": [
+    "demolition",
+    "heavy-equip",
+    "laborers",
+    "operating-eng",
+    "shoring"
+   ]
+  },
+  "k1f_forestry": {
+   "id": "k1f_forestry",
+   "name": "K1-F Forestry",
+   "line": "trades",
+   "description": "K1 kit with a felling head for land and line clearing",
+   "list_price_usd": 64000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/k1f_forestry.glb",
+   "glb_sha256": "5866616221f2f247100baf6730abf533db0a0184ca844bee490409ac893bb394",
+   "bytes": 104524,
+   "demo": "robotmodels/glb/k1f_forestry.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "swing": 0.0,
+    "boom": 0.3,
+    "stick": -1.3,
+    "head_tilt": -0.5,
+    "grab_l_joint": 0.5,
+    "grab_r_joint": 0.5
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "swing",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "boom",
+     "type": "hinge",
+     "range": [
+      -0.7,
+      1.15
+     ]
+    },
+    {
+     "name": "stick",
+     "type": "hinge",
+     "range": [
+      -2.6,
+      -0.4
+     ]
+    },
+    {
+     "name": "head_tilt",
+     "type": "hinge",
+     "range": [
+      -2.2,
+      0.9
+     ]
+    },
+    {
+     "name": "saw_spin",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "grab_l_joint",
+     "type": "hinge",
+     "range": [
+      -0.2,
+      1.2
+     ]
+    },
+    {
+     "name": "grab_r_joint",
+     "type": "hinge",
+     "range": [
+      -0.2,
+      1.2
+     ]
+    }
+   ],
+   "mass_kg": 3565.0,
+   "triangles": 2324,
+   "bodies": 12,
+   "source_mjcf": "trades/sim/mjcf/k1f_forestry.xml",
+   "seats": [],
+   "halls": [
+    "grounds",
+    "line-workers",
+    "operating-eng"
+   ]
+  },
+  "w1_weld_cell": {
+   "id": "w1_weld_cell",
+   "name": "W1 Weld Cell",
+   "line": "trades",
+   "description": "A1 arm and a 2-axis positioner welding cell",
+   "list_price_usd": 42500,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/w1_weld_cell.glb",
+   "glb_sha256": "273abbf02d24799c23ba885c418259ae3f35b8559d8c6aad11b8d7497e830d52",
+   "bytes": 88144,
+   "demo": "robotmodels/glb/w1_weld_cell.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "arm_shoulder_pan": 0.0,
+    "arm_shoulder_lift": 1.0,
+    "arm_elbow": 1.2,
+    "arm_wrist1": 0.7,
+    "pos_tilt": 0.5,
+    "pos_rotate": 0.8
+   },
+   "joints": [
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "pos_tilt",
+     "type": "hinge",
+     "range": [
+      -1.6,
+      1.6
+     ]
+    },
+    {
+     "name": "pos_rotate",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    }
+   ],
+   "mass_kg": 276.75,
+   "triangles": 1764,
+   "bodies": 12,
+   "source_mjcf": "trades/sim/mjcf/w1_weld_cell.xml",
+   "seats": [
+    "weld-bead"
+   ],
+   "halls": [
+    "boilermakers",
+    "fabricators",
+    "marine-pipe",
+    "pipeline",
+    "shipfitters",
+    "tank-erectors",
+    "welders"
+   ]
+  },
+  "r2_rebar": {
+   "id": "r2_rebar",
+   "name": "R2 Rebar Tier",
+   "line": "trades",
+   "description": "gantry rebar-tying robot that rides the deck",
+   "list_price_usd": 59000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/r2_rebar.glb",
+   "glb_sha256": "fa1c82365ce4b8423be820b731eb5278eac7dbb510a40cb9faf392173ae37a82",
+   "bytes": 71616,
+   "demo": "robotmodels/glb/r2_rebar.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "y_axis": 0.3,
+    "z_axis": -0.2,
+    "tool_yaw": 0.785
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "y_axis",
+     "type": "slide",
+     "range": [
+      -0.55,
+      0.55
+     ]
+    },
+    {
+     "name": "z_axis",
+     "type": "slide",
+     "range": [
+      -0.3,
+      0.0
+     ]
+    },
+    {
+     "name": "tool_yaw",
+     "type": "hinge",
+     "range": [
+      -1.6,
+      1.6
+     ]
+    }
+   ],
+   "mass_kg": 57.3,
+   "triangles": 1736,
+   "bodies": 6,
+   "source_mjcf": "trades/sim/mjcf/r2_rebar.xml",
+   "seats": [],
+   "halls": [
+    "decking",
+    "ironworkers",
+    "lathers",
+    "post-tension"
+   ]
+  },
+  "d2_driller": {
+   "id": "d2_driller",
+   "name": "D2 Overhead Driller",
+   "line": "trades",
+   "description": "M2-based overhead anchor drilling",
+   "list_price_usd": 79000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/d2_driller.glb",
+   "glb_sha256": "d9528be772756f7ca50156b1f7decec93bc879b666968672c3726133bd76c8d7",
+   "bytes": 106928,
+   "demo": "robotmodels/glb/d2_driller.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "lift_joint": 0.8,
+    "arm_shoulder_lift": 0.4,
+    "arm_elbow": -0.4,
+    "arm_wrist1": 0.0
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    }
+   ],
+   "mass_kg": 120.15,
+   "triangles": 2452,
+   "bodies": 14,
+   "source_mjcf": "trades/sim/mjcf/d2_driller.xml",
+   "seats": [
+    "boom-lift"
+   ],
+   "halls": [
+    "electricians",
+    "fire-sprinkler",
+    "glaziers",
+    "hvacr",
+    "insulators",
+    "ironworkers",
+    "painters",
+    "pipefitters",
+    "sheetmetal",
+    "steel-erectors",
+    "window-glazing"
+   ]
+  },
+  "f2_finisher": {
+   "id": "f2_finisher",
+   "name": "F2 Finisher",
+   "line": "trades",
+   "description": "drywall finishing: mud, sand and spray",
+   "list_price_usd": 89000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/f2_finisher.glb",
+   "glb_sha256": "fad52dfdcb9771f7bb6544014822d8b217ab6a2f41df998eaf4a61397928241f",
+   "bytes": 106000,
+   "demo": "robotmodels/glb/f2_finisher.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "lift_joint": 0.5,
+    "arm_shoulder_lift": 0.75,
+    "arm_elbow": 0.2,
+    "arm_wrist1": 0.62
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.9
+     ]
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    }
+   ],
+   "mass_kg": 119.45,
+   "triangles": 2440,
+   "bodies": 14,
+   "source_mjcf": "trades/sim/mjcf/f2_finisher.xml",
+   "seats": [
+    "airless-sprayer"
+   ],
+   "halls": [
+    "drywall",
+    "laborers",
+    "painters",
+    "plasterers"
+   ]
+  },
+  "l1_marker": {
+   "id": "l1_marker",
+   "name": "L1 Layout Marker",
+   "line": "trades",
+   "description": "floor layout printing rover",
+   "list_price_usd": 14900,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/l1_marker.glb",
+   "glb_sha256": "5fc9ced46f4775f0f557ac243333e4b6ea0f126e9f63a3ce210e17768c4390b0",
+   "bytes": 43964,
+   "demo": "robotmodels/glb/l1_marker.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {},
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    }
+   ],
+   "mass_kg": 10.2,
+   "triangles": 1272,
+   "bodies": 4,
+   "source_mjcf": "trades/sim/mjcf/l1_marker.xml",
+   "seats": [],
+   "halls": [
+    "carpenters",
+    "surveyors"
+   ]
+  },
+  "n1_stitch": {
+   "id": "n1_stitch",
+   "name": "N1 Stitch Cell",
+   "line": "trades",
+   "description": "sewing-cell retrofit with an A1 arm",
+   "list_price_usd": 19900,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/n1_stitch.glb",
+   "glb_sha256": "aaecfa3bc0d431258e110890544b029a619234c915db1222b70af1cd968f485b",
+   "bytes": 96100,
+   "demo": "robotmodels/glb/n1_stitch.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "stage_x": 0.2,
+    "stage_y": 0.1,
+    "clamp_z": 0.0,
+    "arm_shoulder_pan": 1.9,
+    "arm_shoulder_lift": 0.7,
+    "arm_elbow": 1.6,
+    "arm_wrist1": 0.8
+   },
+   "joints": [
+    {
+     "name": "stage_x",
+     "type": "slide",
+     "range": [
+      -0.4,
+      0.4
+     ]
+    },
+    {
+     "name": "stage_y",
+     "type": "slide",
+     "range": [
+      -0.25,
+      0.25
+     ]
+    },
+    {
+     "name": "clamp_z",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_finger_l_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    },
+    {
+     "name": "arm_finger_r_joint",
+     "type": "slide",
+     "range": [
+      0.0,
+      0.02
+     ]
+    }
+   ],
+   "mass_kg": 144.6,
+   "triangles": 1668,
+   "bodies": 15,
+   "source_mjcf": "trades/sim/mjcf/n1_stitch.xml",
+   "seats": [],
+   "halls": []
+  },
+  "rf1_roofer": {
+   "id": "rf1_roofer",
+   "name": "RF1 Roof Runner",
+   "line": "trades",
+   "description": "tethered roof shingle-nailing robot",
+   "list_price_usd": 49000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/rf1_roofer.glb",
+   "glb_sha256": "bee9be0e4a67470598ae93a36f69dfc3acec3ee8cdd5e84557fddebc1d3f83c9",
+   "bytes": 70176,
+   "demo": "robotmodels/glb/rf1_roofer.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "gantry_x_axis": 0.2,
+    "course_y_axis": 0.1,
+    "nail_z": -0.08
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "gantry_x_axis",
+     "type": "slide",
+     "range": [
+      -0.45,
+      0.45
+     ]
+    },
+    {
+     "name": "course_y_axis",
+     "type": "slide",
+     "range": [
+      -0.25,
+      0.25
+     ]
+    },
+    {
+     "name": "nail_z",
+     "type": "slide",
+     "range": [
+      -0.16,
+      0.0
+     ]
+    }
+   ],
+   "mass_kg": 71.2,
+   "triangles": 1724,
+   "bodies": 6,
+   "source_mjcf": "trades/sim/mjcf/rf1_roofer.xml",
+   "seats": [],
+   "halls": [
+    "roofers",
+    "waterproofers"
+   ]
+  },
+  "z1_cone": {
+   "id": "z1_cone",
+   "name": "Z1 Cone Arm",
+   "line": "trades",
+   "description": "truck-mounted work-zone cone placing arm",
+   "list_price_usd": 44500,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/z1_cone.glb",
+   "glb_sha256": "1c6f07cc7e10b21ef54400f06a015d223888a1e84918a9f9000235ca74d2dbb4",
+   "bytes": 115128,
+   "demo": "robotmodels/glb/z1_cone.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "arm_shoulder_pan": -1.3,
+    "arm_shoulder_lift": 1.2,
+    "arm_elbow": 1.1,
+    "arm_wrist1": 0.7
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    }
+   ],
+   "mass_kg": 7210.55,
+   "triangles": 2900,
+   "bodies": 12,
+   "source_mjcf": "trades/sim/mjcf/z1_cone.xml",
+   "seats": [],
+   "halls": [
+    "laborers",
+    "site-safety",
+    "teamsters"
+   ]
+  },
+  "c3_crawler": {
+   "id": "c3_crawler",
+   "name": "C3 Confined-Space Crawler",
+   "line": "trades",
+   "description": "tracked crawler with an arm for tanks, pipes and vaults",
+   "list_price_usd": 69000,
+   "plant": "LA",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/c3_crawler.glb",
+   "glb_sha256": "192513e90533f2921c3426e4f658b787c354e79535c302bd9b976a294c32ddbf",
+   "bytes": 76244,
+   "demo": "robotmodels/glb/c3_crawler.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "shoulder_lift": 0.6,
+    "elbow": 0.9,
+    "wrist_pitch": 0.5
+   },
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "range": null
+    },
+    {
+     "name": "shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -1.8,
+      1.8
+     ]
+    },
+    {
+     "name": "elbow",
+     "type": "hinge",
+     "range": [
+      -2.5,
+      2.5
+     ]
+    },
+    {
+     "name": "wrist_pitch",
+     "type": "hinge",
+     "range": [
+      -2.0,
+      2.0
+     ]
+    },
+    {
+     "name": "wrist_roll",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    }
+   ],
+   "mass_kg": 60.6,
+   "triangles": 1732,
+   "bodies": 8,
+   "source_mjcf": "trades/sim/mjcf/c3_crawler.xml",
+   "seats": [],
+   "halls": [
+    "confined-space",
+    "hazmat",
+    "industrial-clean",
+    "wastewater",
+    "water-distrib"
+   ]
+  },
+  "g1_grind_cell": {
+   "id": "g1_grind_cell",
+   "name": "G1 Grind Cell",
+   "line": "trades",
+   "description": "A1 arm and positioner grinding and finishing cell",
+   "list_price_usd": 49500,
+   "plant": "NE",
+   "provenance": "IMPORTED",
+   "motion_provenance": "MEASURED (MuJoCo rollout)",
+   "glb": "robotmodels/glb/g1_grind_cell.glb",
+   "glb_sha256": "2e3e78eefc2aac633b25fca53f6d2e5aff9eaf790673a898e0d82484882e59bc",
+   "bytes": 95496,
+   "demo": "robotmodels/glb/g1_grind_cell.demo.json",
+   "demo_seconds": 8.0,
+   "task_pose": {
+    "arm_shoulder_pan": 0.0,
+    "arm_shoulder_lift": 1.0,
+    "arm_elbow": 1.2,
+    "arm_wrist1": 0.7,
+    "pos_tilt": 0.5,
+    "pos_rotate": 0.8
+   },
+   "joints": [
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "range": [
+      -3.142,
+      3.142
+     ]
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "range": [
+      -2.8,
+      2.8
+     ]
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    },
+    {
+     "name": "pos_tilt",
+     "type": "hinge",
+     "range": [
+      -1.6,
+      1.6
+     ]
+    },
+    {
+     "name": "pos_rotate",
+     "type": "hinge",
+     "range": [
+      -6.283,
+      6.283
+     ]
+    }
+   ],
+   "mass_kg": 277.95,
+   "triangles": 2028,
+   "bodies": 12,
+   "source_mjcf": "trades/sim/mjcf/g1_grind_cell.xml",
+   "seats": [],
+   "halls": [
+    "fabricators",
+    "foundry",
+    "machinists",
+    "smelter"
+   ]
+  }
+ },
+ "embodiments": {
+  "rover.wheeled": "m2_rover"
+ },
+ "counts": {
+  "robots": 17,
+  "with_seat": 5,
+  "seats_covered": 5,
+  "seats_total": 11,
+  "halls_covered": 50,
+  "halls_total": 111
+ }
+}

@@ -1,0 +1,2555 @@
+{
+ "schema": "us-robot-line/robots-glb/1",
+ "mujoco": "4.1.0",
+ "robots": [
+  {
+   "id": "a1_forge",
+   "file": "a1_forge.glb",
+   "bytes": 60292,
+   "triangles": 1260,
+   "bodies": 8,
+   "joints": [
+    {
+     "name": "shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "shoulder_link"
+    },
+    {
+     "name": "shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "upper_arm_link"
+    },
+    {
+     "name": "elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "forearm_link"
+    },
+    {
+     "name": "wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "wrist1_link"
+    },
+    {
+     "name": "wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "wrist2_link"
+    },
+    {
+     "name": "wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "wrist3_link"
+    }
+   ],
+   "mass_kg": 12.55,
+   "approx_bbox_m_zup": [
+    [
+     -0.05,
+     -0.05,
+     0.0
+    ],
+    [
+     0.05,
+     0.05,
+     1.25
+    ]
+   ],
+   "source_mjcf": "sim/mjcf/a1_forge.xml",
+   "source_sha256": "41364f123c6e6a9c84615e0db48b82c618dc7dd05fe639b6fe62610a0812e961",
+   "glb_sha256": "92cd6b9d55ad3b5a23966e1f0b184bbf9d84c27e495d7932f6688cc5a6a87b82",
+   "demo": {
+    "file": "a1_forge.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "shoulder_pan": 0.6,
+     "shoulder_lift": 1.0,
+     "elbow": 1.2,
+     "wrist1": 0.7,
+     "wrist3": 1.2
+    }
+   }
+  },
+  {
+   "id": "m2_rover",
+   "file": "m2_rover.glb",
+   "bytes": 106776,
+   "triangles": 2272,
+   "bodies": 16,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      0.0,
+      0.45
+     ],
+     "body": "lift_carriage"
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    },
+    {
+     "name": "arm_finger_l_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "arm_finger_l"
+    },
+    {
+     "name": "arm_finger_r_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "arm_finger_r"
+    }
+   ],
+   "mass_kg": 97.2,
+   "approx_bbox_m_zup": [
+    [
+     -0.32,
+     -0.3,
+     -0.01
+    ],
+    [
+     0.32,
+     0.3,
+     2.15
+    ]
+   ],
+   "source_mjcf": "sim/mjcf/m2_rover.xml",
+   "source_sha256": "8d9704090e0a209a8fd4236f9ce6bda66b8a4cf412864358f7a706a177f1a920",
+   "glb_sha256": "7f1c9dd185f5bd8d9eaba5a33864fe621218420dd33431b7d3b0f1d80e33f1fc",
+   "demo": {
+    "file": "m2_rover.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "lift_joint": 0.5,
+     "arm_shoulder_pan": 0.5,
+     "arm_shoulder_lift": 1.0,
+     "arm_elbow": 1.2,
+     "arm_wrist1": 0.7
+    }
+   }
+  },
+  {
+   "id": "h3_titan",
+   "file": "h3_titan.glb",
+   "bytes": 206316,
+   "triangles": 4188,
+   "bodies": 33,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      0.0,
+      0.5
+     ],
+     "body": "lift_carriage"
+    },
+    {
+     "name": "waist_yaw",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -2.6,
+      2.6
+     ],
+     "body": "waist_link"
+    },
+    {
+     "name": "torso_pitch",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -0.3,
+      1.2
+     ],
+     "body": "torso_link"
+    },
+    {
+     "name": "head_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -1.6,
+      1.6
+     ],
+     "body": "head_pan_link"
+    },
+    {
+     "name": "head_tilt",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -0.6,
+      0.9
+     ],
+     "body": "head_tilt_link"
+    },
+    {
+     "name": "l_shoulder_pitch",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.1,
+      1.2
+     ],
+     "body": "l_shoulder_pitch_link"
+    },
+    {
+     "name": "l_shoulder_roll",
+     "type": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -0.3,
+      2.8
+     ],
+     "body": "l_shoulder_roll_link"
+    },
+    {
+     "name": "l_shoulder_yaw",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -2.6,
+      2.6
+     ],
+     "body": "l_shoulder_yaw_link"
+    },
+    {
+     "name": "l_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.5,
+      0.1
+     ],
+     "body": "l_elbow_link"
+    },
+    {
+     "name": "l_wrist_yaw",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "l_wrist_yaw_link"
+    },
+    {
+     "name": "l_wrist_pitch",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -1.6,
+      1.6
+     ],
+     "body": "l_wrist_pitch_link"
+    },
+    {
+     "name": "l_wrist_roll",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "l_wrist_roll_link"
+    },
+    {
+     "name": "l_finger_l_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "l_finger_l"
+    },
+    {
+     "name": "l_finger_r_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "l_finger_r"
+    },
+    {
+     "name": "r_shoulder_pitch",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.1,
+      1.2
+     ],
+     "body": "r_shoulder_pitch_link"
+    },
+    {
+     "name": "r_shoulder_roll",
+     "type": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      0.3
+     ],
+     "body": "r_shoulder_roll_link"
+    },
+    {
+     "name": "r_shoulder_yaw",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -2.6,
+      2.6
+     ],
+     "body": "r_shoulder_yaw_link"
+    },
+    {
+     "name": "r_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.5,
+      0.1
+     ],
+     "body": "r_elbow_link"
+    },
+    {
+     "name": "r_wrist_yaw",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "r_wrist_yaw_link"
+    },
+    {
+     "name": "r_wrist_pitch",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -1.6,
+      1.6
+     ],
+     "body": "r_wrist_pitch_link"
+    },
+    {
+     "name": "r_wrist_roll",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "r_wrist_roll_link"
+    },
+    {
+     "name": "r_finger_l_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "r_finger_l"
+    },
+    {
+     "name": "r_finger_r_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "r_finger_r"
+    }
+   ],
+   "mass_kg": 145.16,
+   "approx_bbox_m_zup": [
+    [
+     -0.28,
+     -0.34,
+     -0.01
+    ],
+    [
+     0.28,
+     0.34,
+     1.5
+    ]
+   ],
+   "source_mjcf": "sim/mjcf/h3_titan.xml",
+   "source_sha256": "15fea9c0682cdfbe93619040764ff201fba502e154f4de53b9e38feca4ff2ea9",
+   "glb_sha256": "dec764596be4e8d76e29e85d15c0bb6aeaa815a3b1558051a51a9f5aefccf9d0",
+   "demo": {
+    "file": "h3_titan.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "lift_joint": 0.3,
+     "waist_yaw": 0.3,
+     "head_tilt": 0.3,
+     "l_shoulder_pitch": -0.8,
+     "l_elbow": 1.2,
+     "r_shoulder_pitch": -0.8,
+     "r_elbow": 1.2
+    }
+   }
+  },
+  {
+   "id": "t1_tender",
+   "file": "t1_tender.glb",
+   "bytes": 75388,
+   "triangles": 1356,
+   "bodies": 12,
+   "joints": [
+    {
+     "name": "rail_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      3.0
+     ],
+     "body": "rail_carriage"
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    },
+    {
+     "name": "arm_finger_l_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "arm_finger_l"
+    },
+    {
+     "name": "arm_finger_r_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "arm_finger_r"
+    }
+   ],
+   "mass_kg": 88.1,
+   "approx_bbox_m_zup": [
+    [
+     -0.18,
+     -0.06,
+     0.0
+    ],
+    [
+     0.15,
+     1.55,
+     1.92
+    ]
+   ],
+   "source_mjcf": "sim/mjcf/t1_tender.xml",
+   "source_sha256": "1285ff59cfe98ee1b789b9fb4b32a5a713b8cfda53d7edd1a74761f3d3fa13a0",
+   "glb_sha256": "6ec267e7fa1a63c20716e3c978e1cd4314707634157c4b3db94038e29bcf55c1",
+   "demo": {
+    "file": "t1_tender.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "rail_joint": 0.6,
+     "arm_shoulder_pan": 0.8,
+     "arm_shoulder_lift": 1.0,
+     "arm_elbow": 1.2,
+     "arm_wrist1": 0.7
+    }
+   }
+  },
+  {
+   "id": "s1_swift",
+   "file": "s1_swift.glb",
+   "bytes": 49864,
+   "triangles": 896,
+   "bodies": 10,
+   "joints": [
+    {
+     "name": "scara_j1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -2.6,
+      2.6
+     ],
+     "body": "scara_link1"
+    },
+    {
+     "name": "scara_j2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -2.6,
+      2.6
+     ],
+     "body": "scara_link2"
+    },
+    {
+     "name": "scara_z",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "range": [
+      0.0,
+      0.2
+     ],
+     "body": "scara_quill"
+    },
+    {
+     "name": "scara_j4",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "scara_wrist"
+    },
+    {
+     "name": "scara_finger_l_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "scara_finger_l"
+    },
+    {
+     "name": "scara_finger_r_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "scara_finger_r"
+    }
+   ],
+   "mass_kg": 47.31,
+   "approx_bbox_m_zup": [
+    [
+     -0.05,
+     -0.06,
+     -0.04
+    ],
+    [
+     0.7,
+     0.06,
+     1.17
+    ]
+   ],
+   "source_mjcf": "sim/mjcf/s1_swift.xml",
+   "source_sha256": "24480fcb73494f3dad2e62f669055ea011adc411994a69c91a8d1ee766cd6963",
+   "glb_sha256": "733e4c0f4db7082b1cb902403b4c6b85225390c45a13ffcad8607308b312e7ea",
+   "demo": {
+    "file": "s1_swift.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "scara_j1": 0.9,
+     "scara_j2": -1.2,
+     "scara_z": 0.05,
+     "scara_j4": 1.0
+    }
+   }
+  },
+  {
+   "id": "k1_excavator",
+   "file": "k1_excavator.glb",
+   "bytes": 91740,
+   "triangles": 2228,
+   "bodies": 9,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "swing",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "house_link"
+    },
+    {
+     "name": "boom",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      -0.7,
+      1.15
+     ],
+     "body": "boom_link"
+    },
+    {
+     "name": "stick",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      -2.6,
+      -0.4
+     ],
+     "body": "stick_link"
+    },
+    {
+     "name": "bucket",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      -2.2,
+      0.9
+     ],
+     "body": "bucket_link"
+    }
+   ],
+   "mass_kg": 3434.0,
+   "approx_bbox_m_zup": [
+    [
+     -0.9,
+     -0.83,
+     0.01
+    ],
+    [
+     4.51,
+     0.83,
+     2.74
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/k1_excavator.xml",
+   "source_sha256": "551c5f4e406273e1ddfee55d7591b8e825deba622ac7911c9c63ce4aa8e64f71",
+   "glb_sha256": "31c9a4711b241cc52d8c0f613f049e180e5cc03fc9ce228be1b477e33a90d150",
+   "demo": {
+    "file": "k1_excavator.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "swing": 0.0,
+     "boom": 0.45,
+     "stick": -1.5,
+     "bucket": -0.6
+    }
+   }
+  },
+  {
+   "id": "k1f_forestry",
+   "file": "k1f_forestry.glb",
+   "bytes": 104524,
+   "triangles": 2324,
+   "bodies": 12,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "swing",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "house_link"
+    },
+    {
+     "name": "boom",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      -0.7,
+      1.15
+     ],
+     "body": "boom_link"
+    },
+    {
+     "name": "stick",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      -2.6,
+      -0.4
+     ],
+     "body": "stick_link"
+    },
+    {
+     "name": "head_tilt",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      -2.2,
+      0.9
+     ],
+     "body": "felling_head"
+    },
+    {
+     "name": "saw_spin",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": null,
+     "body": "saw_disc"
+    },
+    {
+     "name": "grab_l_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -0.2,
+      1.2
+     ],
+     "body": "grab_l"
+    },
+    {
+     "name": "grab_r_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "range": [
+      -0.2,
+      1.2
+     ],
+     "body": "grab_r"
+    }
+   ],
+   "mass_kg": 3565.0,
+   "approx_bbox_m_zup": [
+    [
+     -0.9,
+     -0.83,
+     0.01
+    ],
+    [
+     4.43,
+     0.83,
+     2.74
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/k1f_forestry.xml",
+   "source_sha256": "1a76ffdb3cac67e418cffddcac6efc3c6d3147c8edb0b41536dabfe9403c9f92",
+   "glb_sha256": "5866616221f2f247100baf6730abf533db0a0184ca844bee490409ac893bb394",
+   "demo": {
+    "file": "k1f_forestry.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "swing": 0.0,
+     "boom": 0.3,
+     "stick": -1.3,
+     "head_tilt": -0.5,
+     "grab_l_joint": 0.5,
+     "grab_r_joint": 0.5
+    }
+   }
+  },
+  {
+   "id": "w1_weld_cell",
+   "file": "w1_weld_cell.glb",
+   "bytes": 88144,
+   "triangles": 1764,
+   "bodies": 12,
+   "joints": [
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    },
+    {
+     "name": "pos_tilt",
+     "type": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -1.6,
+      1.6
+     ],
+     "body": "tilt_link"
+    },
+    {
+     "name": "pos_rotate",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "platter"
+    }
+   ],
+   "mass_kg": 276.75,
+   "approx_bbox_m_zup": [
+    [
+     -0.75,
+     -0.45,
+     0.36
+    ],
+    [
+     1.1,
+     0.45,
+     2.31
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/w1_weld_cell.xml",
+   "source_sha256": "962bd8467f187df8b1b181bfb0e0efca48690185c18f99b06a53d8b5a2d7d5b2",
+   "glb_sha256": "273abbf02d24799c23ba885c418259ae3f35b8559d8c6aad11b8d7497e830d52",
+   "demo": {
+    "file": "w1_weld_cell.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "arm_shoulder_pan": 0.0,
+     "arm_shoulder_lift": 1.0,
+     "arm_elbow": 1.2,
+     "arm_wrist1": 0.7,
+     "pos_tilt": 0.5,
+     "pos_rotate": 0.8
+    }
+   }
+  },
+  {
+   "id": "r2_rebar",
+   "file": "r2_rebar.glb",
+   "bytes": 71616,
+   "triangles": 1736,
+   "bodies": 6,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "y_axis",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -0.55,
+      0.55
+     ],
+     "body": "y_carriage"
+    },
+    {
+     "name": "z_axis",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -0.3,
+      0.0
+     ],
+     "body": "z_carriage"
+    },
+    {
+     "name": "tool_yaw",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -1.6,
+      1.6
+     ],
+     "body": "tie_tool"
+    }
+   ],
+   "mass_kg": 57.3,
+   "approx_bbox_m_zup": [
+    [
+     -0.37,
+     -0.75,
+     0.07
+    ],
+    [
+     0.37,
+     0.75,
+     0.81
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/r2_rebar.xml",
+   "source_sha256": "ced82a28af87624275d23dc32e6dbadb2477a81cd79c3f07fca27907f0d0b07a",
+   "glb_sha256": "fa1c82365ce4b8423be820b731eb5278eac7dbb510a40cb9faf392173ae37a82",
+   "demo": {
+    "file": "r2_rebar.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "y_axis": 0.3,
+     "z_axis": -0.2,
+     "tool_yaw": 0.785
+    }
+   }
+  },
+  {
+   "id": "d2_driller",
+   "file": "d2_driller.glb",
+   "bytes": 106928,
+   "triangles": 2452,
+   "bodies": 14,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      0.0,
+      1.0
+     ],
+     "body": "lift_carriage"
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    }
+   ],
+   "mass_kg": 120.15,
+   "approx_bbox_m_zup": [
+    [
+     -0.33,
+     -0.31,
+     -0.01
+    ],
+    [
+     0.33,
+     0.31,
+     2.29
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/d2_driller.xml",
+   "source_sha256": "4d095423a0be2ef9e4c8f4b8673cac13b764218bbea4ef4e565105c24281789d",
+   "glb_sha256": "d9528be772756f7ca50156b1f7decec93bc879b666968672c3726133bd76c8d7",
+   "demo": {
+    "file": "d2_driller.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "lift_joint": 0.8,
+     "arm_shoulder_lift": 0.4,
+     "arm_elbow": -0.4,
+     "arm_wrist1": 0.0
+    }
+   }
+  },
+  {
+   "id": "f2_finisher",
+   "file": "f2_finisher.glb",
+   "bytes": 106000,
+   "triangles": 2440,
+   "bodies": 14,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "lift_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      0.0,
+      0.9
+     ],
+     "body": "lift_carriage"
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    }
+   ],
+   "mass_kg": 119.45,
+   "approx_bbox_m_zup": [
+    [
+     -0.33,
+     -0.31,
+     -0.01
+    ],
+    [
+     0.33,
+     0.31,
+     2.16
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/f2_finisher.xml",
+   "source_sha256": "b5b16387a3c2b9f846fe6f6f59bd236361b8f6469fb6b55ee1f58b8842f26242",
+   "glb_sha256": "fad52dfdcb9771f7bb6544014822d8b217ab6a2f41df998eaf4a61397928241f",
+   "demo": {
+    "file": "f2_finisher.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "lift_joint": 0.5,
+     "arm_shoulder_lift": 0.75,
+     "arm_elbow": 0.2,
+     "arm_wrist1": 0.62
+    }
+   }
+  },
+  {
+   "id": "l1_marker",
+   "file": "l1_marker.glb",
+   "bytes": 43964,
+   "triangles": 1272,
+   "bodies": 4,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    }
+   ],
+   "mass_kg": 10.2,
+   "approx_bbox_m_zup": [
+    [
+     -0.21,
+     -0.23,
+     -0.03
+    ],
+    [
+     0.21,
+     0.23,
+     0.68
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/l1_marker.xml",
+   "source_sha256": "4c4a313039d1d1983cf6e598143fd0d89844ff0696761df1adddd3aa48148ab1",
+   "glb_sha256": "5fc9ced46f4775f0f557ac243333e4b6ea0f126e9f63a3ce210e17768c4390b0",
+   "demo": {
+    "file": "l1_marker.demo.json",
+    "seconds": 8.0,
+    "task_pose": {}
+   }
+  },
+  {
+   "id": "n1_stitch",
+   "file": "n1_stitch.glb",
+   "bytes": 96100,
+   "triangles": 1668,
+   "bodies": 15,
+   "joints": [
+    {
+     "name": "stage_x",
+     "type": "slide",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -0.4,
+      0.4
+     ],
+     "body": "x_stage"
+    },
+    {
+     "name": "stage_y",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -0.25,
+      0.25
+     ],
+     "body": "y_stage"
+    },
+    {
+     "name": "clamp_z",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "clamp_frame"
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    },
+    {
+     "name": "arm_finger_l_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "arm_finger_l"
+    },
+    {
+     "name": "arm_finger_r_joint",
+     "type": "slide",
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "range": [
+      0.0,
+      0.02
+     ],
+     "body": "arm_finger_r"
+    }
+   ],
+   "mass_kg": 144.6,
+   "approx_bbox_m_zup": [
+    [
+     -0.75,
+     -0.86,
+     0.38
+    ],
+    [
+     0.75,
+     0.55,
+     2.22
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/n1_stitch.xml",
+   "source_sha256": "81e2aba628f838e243d8476b431ec8c8c10f7240ac019754b7ed99b5de1ebbc4",
+   "glb_sha256": "aaecfa3bc0d431258e110890544b029a619234c915db1222b70af1cd968f485b",
+   "demo": {
+    "file": "n1_stitch.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "stage_x": 0.2,
+     "stage_y": 0.1,
+     "clamp_z": 0.0,
+     "arm_shoulder_pan": 1.9,
+     "arm_shoulder_lift": 0.7,
+     "arm_elbow": 1.6,
+     "arm_wrist1": 0.8
+    }
+   }
+  },
+  {
+   "id": "rf1_roofer",
+   "file": "rf1_roofer.glb",
+   "bytes": 70176,
+   "triangles": 1724,
+   "bodies": 6,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "gantry_x_axis",
+     "type": "slide",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -0.45,
+      0.45
+     ],
+     "body": "gantry_x"
+    },
+    {
+     "name": "course_y_axis",
+     "type": "slide",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -0.25,
+      0.25
+     ],
+     "body": "course_y"
+    },
+    {
+     "name": "nail_z",
+     "type": "slide",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -0.16,
+      0.0
+     ],
+     "body": "nailer"
+    }
+   ],
+   "mass_kg": 71.2,
+   "approx_bbox_m_zup": [
+    [
+     -0.6,
+     -0.61,
+     2.83
+    ],
+    [
+     0.6,
+     0.38,
+     3.71
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/rf1_roofer.xml",
+   "source_sha256": "b5bce7f3ead49ab6085708f9663560bad4234eb71d5735f7ba2935ce0cc97131",
+   "glb_sha256": "bee9be0e4a67470598ae93a36f69dfc3acec3ee8cdd5e84557fddebc1d3f83c9",
+   "demo": {
+    "file": "rf1_roofer.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "gantry_x_axis": 0.2,
+     "course_y_axis": 0.1,
+     "nail_z": -0.08
+    }
+   }
+  },
+  {
+   "id": "z1_cone",
+   "file": "z1_cone.glb",
+   "bytes": 115128,
+   "triangles": 2900,
+   "bodies": 12,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    }
+   ],
+   "mass_kg": 7210.55,
+   "approx_bbox_m_zup": [
+    [
+     -3.4,
+     -1.05,
+     0.16
+    ],
+    [
+     2.45,
+     1.05,
+     1.87
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/z1_cone.xml",
+   "source_sha256": "512b9e03b158fe7a09097eccd7be958d27f1cc9b6f43be865b41649ed9ac51b8",
+   "glb_sha256": "1c6f07cc7e10b21ef54400f06a015d223888a1e84918a9f9000235ca74d2dbb4",
+   "demo": {
+    "file": "z1_cone.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "arm_shoulder_pan": -1.3,
+     "arm_shoulder_lift": 1.2,
+     "arm_elbow": 1.1,
+     "arm_wrist1": 0.7
+    }
+   }
+  },
+  {
+   "id": "c3_crawler",
+   "file": "c3_crawler.glb",
+   "bytes": 76244,
+   "triangles": 1732,
+   "bodies": 8,
+   "joints": [
+    {
+     "name": "left_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "left_wheel"
+    },
+    {
+     "name": "right_wheel_joint",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": null,
+     "body": "right_wheel"
+    },
+    {
+     "name": "shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "shoulder_pan_link"
+    },
+    {
+     "name": "shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -1.8,
+      1.8
+     ],
+     "body": "shoulder_link"
+    },
+    {
+     "name": "elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.5,
+      2.5
+     ],
+     "body": "elbow_link"
+    },
+    {
+     "name": "wrist_pitch",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.0,
+      2.0
+     ],
+     "body": "wrist_pitch_link"
+    },
+    {
+     "name": "wrist_roll",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "nozzle"
+    }
+   ],
+   "mass_kg": 60.6,
+   "approx_bbox_m_zup": [
+    [
+     -0.31,
+     -0.25,
+     -0.01
+    ],
+    [
+     0.35,
+     0.25,
+     1.12
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/c3_crawler.xml",
+   "source_sha256": "6825e67f2d5b9f1b894c6a1b6c407acc084b9921b4c599007bbfd82e219be333",
+   "glb_sha256": "192513e90533f2921c3426e4f658b787c354e79535c302bd9b976a294c32ddbf",
+   "demo": {
+    "file": "c3_crawler.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "shoulder_lift": 0.6,
+     "elbow": 0.9,
+     "wrist_pitch": 0.5
+    }
+   }
+  },
+  {
+   "id": "g1_grind_cell",
+   "file": "g1_grind_cell.glb",
+   "bytes": 95496,
+   "triangles": 2028,
+   "bodies": 12,
+   "joints": [
+    {
+     "name": "arm_shoulder_pan",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_shoulder_link"
+    },
+    {
+     "name": "arm_shoulder_lift",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -3.142,
+      3.142
+     ],
+     "body": "arm_upper_arm_link"
+    },
+    {
+     "name": "arm_elbow",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -2.8,
+      2.8
+     ],
+     "body": "arm_forearm_link"
+    },
+    {
+     "name": "arm_wrist1",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist1_link"
+    },
+    {
+     "name": "arm_wrist2",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist2_link"
+    },
+    {
+     "name": "arm_wrist3",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "arm_wrist3_link"
+    },
+    {
+     "name": "pos_tilt",
+     "type": "hinge",
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "range": [
+      -1.6,
+      1.6
+     ],
+     "body": "tilt_link"
+    },
+    {
+     "name": "pos_rotate",
+     "type": "hinge",
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "range": [
+      -6.283,
+      6.283
+     ],
+     "body": "platter"
+    }
+   ],
+   "mass_kg": 277.95,
+   "approx_bbox_m_zup": [
+    [
+     -0.75,
+     -0.45,
+     0.36
+    ],
+    [
+     1.1,
+     0.45,
+     2.27
+    ]
+   ],
+   "source_mjcf": "trades/sim/mjcf/g1_grind_cell.xml",
+   "source_sha256": "edb5c88bcde1eb26873e254e8215f440df64c7dfb1d02f291a6cccb5d2159a47",
+   "glb_sha256": "2e3e78eefc2aac633b25fca53f6d2e5aff9eaf790673a898e0d82484882e59bc",
+   "demo": {
+    "file": "g1_grind_cell.demo.json",
+    "seconds": 8.0,
+    "task_pose": {
+     "arm_shoulder_pan": 0.0,
+     "arm_shoulder_lift": 1.0,
+     "arm_elbow": 1.2,
+     "arm_wrist1": 0.7,
+     "pos_tilt": 0.5,
+     "pos_rotate": 0.8
+    }
+   }
+  }
+ ]
+}

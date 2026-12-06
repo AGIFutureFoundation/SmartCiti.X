@@ -11,7 +11,7 @@
   "halls": "3807e54afe6abfe6",
   "completion": "9f5e6aaa8a103a8f",
   "manifest": "169fa4e75499d00e",
-  "build_3d": "dac4cff422b6cb44",
+  "build_3d": "9374fd6fc56daeea",
   "hall_signoff": "e67ba161ef70d996",
   "roadmap": "5f798d6c0aab83c3",
   "completion_fixture": "76aa5ee9a0248deb",
@@ -59,15 +59,15 @@
  },
  "placard_rule": {
   "hangs_when": {
-   "line": 12508,
+   "line": 12560,
    "read": "if (rc.ppe.length) { const plac = label(rc.ppe.join(' · '), ..., { kind: 'placard', items: rc.ppe })"
   },
   "rc_is": {
-   "line": 12451,
+   "line": 12503,
    "read": "const rc = condOf(h.slug, r.strand);"
   },
   "condOf": {
-   "line": 16797,
+   "line": 16849,
    "read": "return D.condOver[hallSlug]?.[strand], else D.baseCond[strand]"
   },
   "condOver": {
